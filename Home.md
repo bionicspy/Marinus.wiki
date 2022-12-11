@@ -10,6 +10,7 @@ graph TD
     E[External Data Sources] -.->|includes info|PCP[Public Cloud Providers]
     subgraph Local Deployment
         LCRON[Cron] --> L[Local Collectors]
+        LCRON[Cron] --> SYNC
         L[Local Collectors] --> LDB[(Local MongoDB)]
         P[Proxy] --> W[Web UI]
         W[Web UI] --> LDB[(Local MongoDB)]
