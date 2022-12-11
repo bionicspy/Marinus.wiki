@@ -3,7 +3,7 @@ Welcome to the Marinus wiki!
 ```mermaid
 graph TD
     U[Users] --> |SAML|P[Proxy]
-    U[Users] --> |authN|F[Federation]
+    U[Users] --> |authN|FIDP[IDP]
     R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastructure]
     L[Local Collectors] --> E[External Data Sources]
     I[External Facing Infrastructure] -.-> |public info about|E[External Data Sources]
@@ -13,7 +13,7 @@ graph TD
         W[Web UI] --> LDB[(Local MongoDB)]
         SYNC <--> LDB[(Local MongoDB)]
     end
-    W[Web UI] -.-> |trust|F[Federation]
+    W[Web UI] -.-> |trust|FIDP[IDP]
     RDB[(Remote MongoDB)] <--> SYNC
     subgraph Remote Deployment
             R[Remote Probes] --> RDB[(Remote MongoDB)]
