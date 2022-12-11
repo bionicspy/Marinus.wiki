@@ -2,10 +2,6 @@ Welcome to the Marinus wiki!
 
 ```mermaid
 graph TD
-    RDB[(Remote MongoDB)] <--> SYNC
-    subgraph Remote Deployment
-            R[Remote Probes] --> RDB[(Remote MongoDB)]
-    end
     U[Users] --> |SAML|P[Proxy]
     U[Users] --> |authN|F[Federation]
     R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastructure]
@@ -18,4 +14,8 @@ graph TD
         SYNC <--> LDB[(Local MongoDB)]
     end
     W[Web UI] -.-> |trust|F[Federation]
+    RDB[(Remote MongoDB)] <--> SYNC
+    subgraph Remote Deployment
+            R[Remote Probes] --> RDB[(Remote MongoDB)]
+    end
 ```
