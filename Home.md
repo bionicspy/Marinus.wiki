@@ -4,7 +4,7 @@ Welcome to the Marinus wiki!
 graph TD
     RDB[(Remote MongoDB)] <--> SYNC
     subgraph Remote Deployment
-            R[Remote Probes] --> RBB[(Remote MongoDB)]
+            R[Remote Probes] --> RDB[(Remote MongoDB)]
     end
     U[Users] --> |SAML|P[Proxy]
     U[Users] --> |authN|F[Federation]
