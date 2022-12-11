@@ -7,6 +7,7 @@ graph TD
     R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastructure]
     L[Local Collectors] --> E[External Data Sources]
     I[External Facing Infrastructure] -.-> |public info about|E[External Data Sources]
+    E[External Data Sources] -.->|includes info|P[Public Cloud Providers]
     subgraph Local Deployment
         L[Local Collectors] --> LDB[(Local MongoDB)]
         P[Proxy] --> W[Web UI]
