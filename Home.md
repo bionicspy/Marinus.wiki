@@ -9,7 +9,7 @@ graph TD
     U[Users] --> |authN|F[Federation]
     R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastructure]
     L[Local Collectors] --> E[External Data Sources]
-    I[External Facing Infrastructure] -.-> E[External Data Sources]
+    I[External Facing Infrastructure] -.-> |info collected about|E[External Data Sources]
     subgraph Local Deployment
         L[Local Collectors] --> LDB[(Local MongoDB)]
         P[Proxy] --> W[Web UI]
