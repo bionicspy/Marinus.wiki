@@ -9,8 +9,8 @@ graph TD
     I[External Facing Infrastructure] -.-> |public info about|E[External Data Sources]
     E[External Data Sources] -.->|includes info|PCP[Public Cloud Providers]
     subgraph Local Deployment
-        LCRON[Cron] --> L[Local Collectors]
-        LCRON[Cron] --> SYNC
+        LCRON[Cron] -.-> |initiates|L[Local Collectors]
+        LCRON[Cron] -.-> |initiates|SYNC
         L[Local Collectors] --> LDB[(Local MongoDB)]
         P[Proxy] --> W[Web UI]
         W[Web UI] --> LDB[(Local MongoDB)]
@@ -19,7 +19,7 @@ graph TD
     W[Web UI] -.-> |trust|FIDP[IDP]
     RDB[(Remote MongoDB)] <--> SYNC
     subgraph Remote Deployment
-        RCRON[Cron] --> R[Remote Probes]
+        RCRON[Cron] -.-> |initiates|R[Remote Probes]
         R[Remote Probes] --> RDB[(Remote MongoDB)]
     end
     subgraph Federation Service
