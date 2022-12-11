@@ -16,6 +16,9 @@ graph TD
     W[Web UI] -.-> |trust|FIDP[IDP]
     RDB[(Remote MongoDB)] <--> SYNC
     subgraph Remote Deployment
-            R[Remote Probes] --> RDB[(Remote MongoDB)]
+        R[Remote Probes] --> RDB[(Remote MongoDB)]
+    end
+    subgraph Federation Service
+        FIDP[IDP]
     end
 ```
