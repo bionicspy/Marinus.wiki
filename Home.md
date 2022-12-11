@@ -17,7 +17,4 @@ graph TD
         RBB[(Remote MongoDB)] <--> SYNC
     end
     W[Web UI] -.-> |trust|F[Federation]
-    subgrah federation
-        F[Federation]
-    end
 ```
