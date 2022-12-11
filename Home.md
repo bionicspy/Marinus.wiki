@@ -7,8 +7,9 @@ graph TD
     end
     U[Users] --> |SAML|P[Proxy]
     U[Users] --> |authN|F[Federation]
-    R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastrcture]
+    R[Remote Probes] --> |Acitve Scans|I[External Facing Infrastructure]
     L[Local Collectors] --> E[External Data Sources]
+    E[External Data Sources] -.->|Info About|I[External Facing Infrastructure]
     subgraph Local Deployment
         L[Local Collectors] --> LDB[(Local MongoDB)]
         P[Proxy] --> W[Web UI]
